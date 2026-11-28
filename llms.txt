@@ -1,0 +1,25 @@
+# Dr.Budget
+
+https://mtansari8765lab.github.io/steadycents/
+
+Key pages:
+- [About Us | Dr.Budget](https://mtansari8765lab.github.io/steadycents/about/)
+- [Affiliate Disclosure | Dr.Budget](https://mtansari8765lab.github.io/steadycents/affiliate-disclosure/)
+- [Budgeting Guides & Monthly Budget Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/budgeting/)
+- [Monthly Budget Calculator (Free, Private) | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/budget/)
+- [Compound Interest Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/compound-interest/)
+- [Credit Card Payoff Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/credit-card-payoff/)
+- [Debt Payoff Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/debt-payoff/)
+- [Debt-to-Income Ratio Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/debt-to-income/)
+- [Emergency Fund Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/emergency-fund/)
+- [Free Financial Calculators | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/)
+- [Inflation Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/inflation/)
+- [Loan Payment Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/loan-payment/)
+- [Mortgage Payment Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/mortgage-payment/)
+- [Net Worth Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/net-worth/)
+- [Retirement Savings Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/retirement/)
+- [Savings Goal Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/savings-goal/)
+- [Debt Snowball vs Avalanche Calculator | Dr.Budget](https://mtansari8765lab.github.io/steadycents/calculators/snowball-avalanche/)
+- [Contact Us | Dr.Budget](https://mtansari8765lab.github.io/steadycents/contact/)
+- [Cookie Information | Dr.Budget](https://mtansari8765lab.github.io/steadycents/cookies/)
+- [Corrections Policy | Dr.Budget](https://mtansari8765lab.github.io/steadycents/corrections/)
