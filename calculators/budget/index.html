@@ -241,20 +241,46 @@
           <p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a> › Monthly Budget</p>
           <div class="page-head"><h1>Monthly Budget Calculator</h1><p class="lede">Enter your monthly take-home pay and spending. You'll see your needs/wants/savings split, what's left over, and how you compare with the 50/30/20 guideline.</p></div>
           
-<div class="card" style="margin:18px 0">
-  <h2 style="margin-top:0">Use the interactive calculator</h2>
-  <p>This page explains how the Monthly Budget Calculator works, with a worked example. To run
-  your own numbers, use the interactive version — it calculates instantly and
-  privately in your browser, and nothing you enter is sent anywhere.</p>
-  <p><a class="btn" href="../../#/calculators/budget">Open the Monthly Budget Calculator &rarr;</a></p>
-</div>
-<article class="body" style="margin-top:30px">
+<div class="calc-layout">
+            <form class="calc-form" id="budgetForm" novalidate>
+              <div class="field"><label for="cur-budget">Currency</label><select id="cur-budget" class="currency-sel"><option value="USD">USD — US Dollar ($)</option><option value="GBP">GBP — British Pound (£)</option><option value="CAD">CAD — Canadian Dollar ($)</option><option value="AUD">AUD — Australian Dollar ($)</option></select></div>
+              <div class="field"><label for="b-income">Monthly take-home income</label><input id="b-income" type="number" inputmode="decimal" min="0" step="any" value="3800" /><span class="err">Enter your after-tax monthly income (0 or more).</span></div>
+              <h3>Needs</h3>
+              <div class="frow">
+                <div class="field"><label for="b-housing">Housing (rent/mortgage)</label><input id="b-housing" type="number" inputmode="decimal" min="0" step="any" value="1350" /></div>
+                <div class="field"><label for="b-utilities">Utilities &amp; phone</label><input id="b-utilities" type="number" inputmode="decimal" min="0" step="any" value="210" /></div>
+              </div>
+              <div class="frow">
+                <div class="field"><label for="b-groceries">Groceries</label><input id="b-groceries" type="number" inputmode="decimal" min="0" step="any" value="520" /></div>
+                <div class="field"><label for="b-transport">Transport</label><input id="b-transport" type="number" inputmode="decimal" min="0" step="any" value="260" /></div>
+              </div>
+              <div class="frow">
+                <div class="field"><label for="b-insurance">Insurance &amp; minimum debt payments</label><input id="b-insurance" type="number" inputmode="decimal" min="0" step="any" value="240" /></div>
+                <div class="field"><label for="b-otherneeds">Other needs</label><input id="b-otherneeds" type="number" inputmode="decimal" min="0" step="any" value="120" /></div>
+              </div>
+              <h3>Wants</h3>
+              <div class="frow">
+                <div class="field"><label for="b-dining">Dining out &amp; takeaways</label><input id="b-dining" type="number" inputmode="decimal" min="0" step="any" value="180" /></div>
+                <div class="field"><label for="b-fun">Entertainment &amp; subscriptions</label><input id="b-fun" type="number" inputmode="decimal" min="0" step="any" value="95" /></div>
+              </div>
+              <div class="frow">
+                <div class="field"><label for="b-shopping">Shopping &amp; personal</label><input id="b-shopping" type="number" inputmode="decimal" min="0" step="any" value="150" /></div>
+                <div class="field"><label for="b-otherwants">Other wants</label><input id="b-otherwants" type="number" inputmode="decimal" min="0" step="any" value="60" /></div>
+              </div>
+              <h3>Savings &amp; extra debt payments</h3>
+              <div class="field"><label for="b-saving">Monthly savings &amp; extra debt payments</label><input id="b-saving" type="number" inputmode="decimal" min="0" step="any" value="300" /></div>
+              <button class="btn" type="submit">Calculate my budget</button>
+            </form>
+            <div class="calc-results" id="budgetResults" aria-live="polite">
+              <p style="color:var(--muted)">Your results will appear here.</p>
+            </div>
+          </div>
+<p style="color:var(--muted);font-size:.9rem;margin-top:10px">Runs in your browser — the figures you enter are not sent to Dr.Budget.</p>
+          <article class="body" style="margin-top:30px">
             <h2>How this calculator works</h2>
             <p>It totals each group and expresses it as a percentage of your take-home income, then compares each group with the 50/30/20 guideline (50% needs, 30% wants, 20% savings). The guideline is a starting point, not a verdict — in high-rent cities needs often exceed 50%, which usually means adjusting the other two groups rather than abandoning the plan. Read the full method in <a href="../../guides/how-to-make-a-monthly-budget/">How to Make a Monthly Budget</a>.</p>
             <div class="assump"><p><strong>Assumptions &amp; limits:</strong> monthly figures only; use after-tax (take-home) income for a fair comparison. Irregular annual bills should be divided by 12 and included. Percentages are rounded.</p></div>
           
-<h2>How the maths works</h2>
-<p>The calculator adds up each group — needs, wants, and savings plus extra debt payments — and expresses each as a percentage of your monthly take-home (after-tax) income. It then compares each group with the 50/30/20 guideline: 50% needs, 30% wants, 20% savings. The guideline is a starting point, not a verdict; the comparison is what makes the result useful, because it shows which group is pulling the budget off balance.</p>
 <h2>Worked example</h2>
 <p>Take-home pay of $4,000 a month. Needs of $2,000 (rent, utilities, groceries, transport, insurance), wants of $1,200 (dining out, entertainment, shopping) and savings of $800. That is exactly 50% needs, 30% wants and 20% savings, with $0 left over — a textbook 50/30/20 split. If instead needs were $2,400 (60%), the calculator would flag needs as above the guideline and show that wants and savings together must fit in the remaining 40%.</p>
 <h2>Questions</h2>
@@ -342,5 +368,59 @@
   document.getElementById('sc-consent-decline').addEventListener('click',function(){apply('denied');});
 })();
 </script>
-  </body>
+  <script>
+(function(){
+  "use strict";
+  var SYMBOLS={USD:"$",GBP:"\u00a3",CAD:"$",AUD:"$"};
+  function $(id){return document.getElementById(id);}
+  function fmt0(n,cur){if(!isFinite(n))return "\u2014";var s=SYMBOLS[cur]||"$";return s+Math.round(Number(n)).toLocaleString("en-US");}
+  function computeBudget(income,needs,wants,saving){
+    var total=needs+wants+saving,left=income-total;
+    function pct(x){return income>0?(x/income*100):0;}
+    return {income:income,needs:needs,wants:wants,saving:saving,total:total,left:left,needsPct:pct(needs),wantsPct:pct(wants),savingPct:pct(saving)};
+  }
+  function readField(id,allowEmpty){
+    var el=$(id),f=el?el.closest(".field"):null;
+    var raw=el?el.value.trim():"";
+    if(raw===""&&allowEmpty){if(f)f.classList.remove("invalid");return 0;}
+    var v=parseFloat(raw);
+    var ok=!isNaN(v)&&v>=0;
+    if(f){if(ok)f.classList.remove("invalid");else f.classList.add("invalid");}
+    return ok?v:NaN;
+  }
+  function calcBudget(e){
+    if(e)e.preventDefault();
+    var currency=($("cur-budget")||{}).value||"USD";
+    var income=readField("b-income",false);
+    var needIds=["b-housing","b-utilities","b-groceries","b-transport","b-insurance","b-otherneeds"];
+    var wantIds=["b-dining","b-fun","b-shopping","b-otherwants"];
+    var needs=0,wants=0,ok=!isNaN(income);
+    needIds.forEach(function(id){var v=readField(id,true);if(isNaN(v))ok=false;else needs+=v;});
+    wantIds.forEach(function(id){var v=readField(id,true);if(isNaN(v))ok=false;else wants+=v;});
+    var saving=readField("b-saving",true); if(isNaN(saving))ok=false;
+    var out=$("budgetResults");
+    if(!ok){out.innerHTML='<div class="warnbox"><p style="margin:0"><strong>Check the highlighted fields</strong> \u2014 amounts must be numbers, 0 or more. Leave an expense blank to count it as 0.</p></div>';return;}
+    var r=computeBudget(income,needs,wants,saving);
+    function bar(label,amount,p,target,color){
+      return '<div class="bar-wrap"><div class="bar-label"><span>'+label+'</span><span>'+fmt0(amount,currency)+' \u00b7 '+p.toFixed(0)+'% (guide: '+target+'%)</span></div><div class="bar"><i class="'+color+'" style="width:'+Math.min(p,100).toFixed(1)+'%"></i></div></div>';
+    }
+    var note=r.left<0
+      ?'<div class="warnbox"><p style="margin:0"><strong>You are over budget by '+fmt0(-r.left,currency)+' this month.</strong> The usual fixes, in order: trim wants, renegotiate one recurring need, or phase the savings amount back up gradually.</p></div>'
+      :'<p>'+(r.left>0?'You have <strong>'+fmt0(r.left,currency)+'</strong> unassigned. Give it a job \u2014 most readers send it to their emergency fund or extra debt payments.':'Every dollar is assigned. That is exactly what a working budget looks like.')+'</p>';
+    out.innerHTML=
+      '<div class="result-row"><span>Take-home income</span><b>'+fmt0(r.income,currency)+'</b></div>'+
+      '<div class="result-row"><span>Total spending + saving planned</span><b>'+fmt0(r.total,currency)+'</b></div>'+
+      '<div class="result-row"><span>Left over</span><b style="color:'+(r.left<0?'var(--bad)':'var(--good)')+'">'+fmt0(r.left,currency)+'</b></div>'+
+      '<h3 style="margin-top:20px">Your split vs. 50/30/20</h3>'+
+      bar("Needs",r.needs,r.needsPct,50,"")+bar("Wants",r.wants,r.wantsPct,30,"amber")+bar("Savings & extra debt",r.saving,r.savingPct,20,"")+
+      note+
+      '<p style="color:var(--muted);font-size:.9rem">Guideline only \u2014 a high-rent city can make 50% needs unrealistic. See <a href="../../guides/50-30-20-rule/">how to adapt the rule honestly</a>.</p>';
+  }
+  var form=$("budgetForm");
+  if(form){form.addEventListener("submit",calcBudget);form.addEventListener("input",calcBudget);}
+  var sel=$("cur-budget"); if(sel)sel.addEventListener("change",calcBudget);
+  calcBudget();
+})();
+</script>
+</body>
 </html>
