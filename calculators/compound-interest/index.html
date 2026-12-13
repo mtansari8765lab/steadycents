@@ -241,14 +241,19 @@
           <p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a> › Compound Interest</p>
           <div class="page-head"><h1>Compound Interest Calculator</h1><p class="lede">See how a starting amount plus regular monthly deposits can grow — and how much of the final total is interest rather than money you put in.</p></div>
           
-<div class="card" style="margin:18px 0">
-  <h2 style="margin-top:0">Use the interactive calculator</h2>
-  <p>This page explains how the Compound Interest Calculator works, with a worked example. To run
-  your own numbers, use the interactive version — it calculates instantly and
-  privately in your browser, and nothing you enter is sent anywhere.</p>
-  <p><a class="btn" href="../../#/calculators/compound-interest">Open the Compound Interest Calculator &rarr;</a></p>
-</div>
-<article class="body" style="margin-top:30px">
+<div class="calc-layout">
+            <form class="calc-form" id="ciForm" novalidate>
+              <div class="field"><label for="cur-ci">Currency</label><select id="cur-ci" class="currency-sel"><option value="USD">USD — US Dollar ($)</option><option value="GBP">GBP — British Pound (£)</option><option value="CAD">CAD — Canadian Dollar ($)</option><option value="AUD">AUD — Australian Dollar ($)</option></select></div>
+              <div class="field"><label for="ci-principal">Starting amount</label><input id="ci-principal" type="number" inputmode="decimal" min="0" step="any" value="1000" /><span class="err">Enter 0 or more.</span></div>
+              <div class="field"><label for="ci-monthly">Monthly contribution</label><input id="ci-monthly" type="number" inputmode="decimal" min="0" step="any" value="200" /><span class="err">Enter 0 or more.</span></div>
+              <div class="field"><label for="ci-rate">Annual rate of return (%)</label><input id="ci-rate" type="number" inputmode="decimal" min="0" max="30" step="any" value="5" /><span class="err">Enter a rate between 0 and 30.</span></div>
+              <div class="field"><label for="ci-years">Years to grow</label><input id="ci-years" type="number" inputmode="numeric" min="1" max="60" step="1" value="20" /><span class="err">Enter 1–60 years.</span></div>
+              <div class="field"><label for="ci-freq">Compounding frequency</label><select id="ci-freq"><option value="12">Monthly</option><option value="4">Quarterly</option><option value="1">Annually</option><option value="365">Daily</option></select></div>
+              <button class="btn" type="submit">Calculate growth</button>
+            </form>
+            <div class="calc-results" id="ciResults" aria-live="polite"><p style="color:var(--muted)">Your results will appear here.</p></div>
+          </div>
+          <article class="body" style="margin-top:30px">
             <h2>The formula, in plain words</h2>
             <p>Your balance grows by the periodic rate each compounding period: <strong>balance × (1 + annual rate ÷ periods per year)</strong>, with contributions added monthly. Because each period's interest is calculated on a slightly larger balance, growth accelerates — slowly at first, then noticeably. Our <a href="../../guides/compound-interest-explained/">compound interest guide</a> walks through a worked example. If the goal is retirement, the <a href="../../calculators/retirement/">Retirement Savings Calculator</a> frames the same math around your current age and the age you plan to retire — and restates the projected balance in today's dollars.</p>
             <div class="assump"><p><strong>Assumptions &amp; limits:</strong> a constant rate every period — real investment returns vary year to year and can be negative; savings account rates change. No taxes, fees or inflation are included (see the <a href="../../calculators/inflation/">inflation calculator</a> for purchasing power). This is an illustration of the math, not a prediction or a recommendation of any product.</p></div>
@@ -309,10 +314,8 @@
         <p class="foot-note">Dr.Budget provides general educational information only — not financial, investment, tax, legal or credit advice. Calculator results are estimates based on the assumptions shown on each page and are not guaranteed outcomes. Country-specific rules are labeled; always confirm current rules with official sources (US: CFPB &amp; FTC · UK: MoneyHelper &amp; FCA · Canada: FCAC · Australia: Moneysmart &amp; ASIC). © 2026 Dr.Budget.</p>
       </div>
     </footer>
-<script>
-(function(){var b=document.getElementById("menuBtn"),n=document.getElementById("mainNav");if(b&&n){b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});}})();
-</script>
 
+    <script src="../../assets/app.js" defer></script>
   <div id="sc-consent" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#1f2937;color:#f9fafb;padding:14px 18px;font-size:14px;line-height:1.5;box-shadow:0 -2px 12px rgba(0,0,0,.25);font-family:system-ui,-apple-system,sans-serif;">
   <span>We use cookies for anonymous analytics (Google Analytics) to see which pages are popular. No personal data is collected. <a href="/steadycents/privacy/" style="color:#93c5fd;text-decoration:underline;">Privacy policy</a></span>
   <span style="display:inline-block;margin-left:12px;white-space:nowrap;margin-top:8px;">

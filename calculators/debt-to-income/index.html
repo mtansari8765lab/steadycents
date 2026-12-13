@@ -241,14 +241,20 @@
           <p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a> › Debt-to-Income Ratio</p>
           <div class="page-head"><h1>Debt-to-Income Ratio Calculator</h1><p class="lede">Enter your gross monthly income and your monthly debt payments. You'll see your front-end DTI (housing only), your back-end DTI (all debts), and how both compare with the 28% housing guideline, the 36% total-debt guideline and the historical 43% mark.</p></div>
           
-<div class="card" style="margin:18px 0">
-  <h2 style="margin-top:0">Use the interactive calculator</h2>
-  <p>This page explains how the Debt-to-Income Ratio Calculator works, with a worked example. To run
-  your own numbers, use the interactive version — it calculates instantly and
-  privately in your browser, and nothing you enter is sent anywhere.</p>
-  <p><a class="btn" href="../../#/calculators/debt-to-income">Open the Debt-to-Income Ratio Calculator &rarr;</a></p>
-</div>
-<article class="body" style="margin-top:30px">
+<div class="calc-layout">
+            <form class="calc-form" id="dtiForm" novalidate>
+              <div class="field"><label for="cur-dti">Currency</label><select id="cur-dti" class="currency-sel"><option value="USD">USD — US Dollar ($)</option><option value="GBP">GBP — British Pound (£)</option><option value="CAD">CAD — Canadian Dollar ($)</option><option value="AUD">AUD — Australian Dollar ($)</option></select></div>
+              <div class="field"><label for="dti-income">Gross monthly income (before tax)</label><input id="dti-income" type="number" inputmode="decimal" min="0" step="any" value="6500" /><p class="hint">Your pay before taxes and other deductions — not take-home pay.</p><span class="err">Enter gross monthly income above 0.</span></div>
+              <div class="field"><label for="dti-housing">Monthly housing payment</label><input id="dti-housing" type="number" inputmode="decimal" min="0" step="any" value="1800" /><p class="hint">Mortgage or rent, including taxes, insurance and HOA where they apply.</p><span class="err">Enter 0 or more.</span></div>
+              <div class="field"><label for="dti-cards">Credit card minimum payments</label><input id="dti-cards" type="number" inputmode="decimal" min="0" step="any" value="150" /><p class="hint">The minimum payments due each month — not the balances.</p><span class="err">Enter 0 or more.</span></div>
+              <div class="field"><label for="dti-auto">Auto loan payment</label><input id="dti-auto" type="number" inputmode="decimal" min="0" step="any" value="350" /><span class="err">Enter 0 or more.</span></div>
+              <div class="field"><label for="dti-student">Student loan payments</label><input id="dti-student" type="number" inputmode="decimal" min="0" step="any" value="300" /><span class="err">Enter 0 or more.</span></div>
+              <div class="field"><label for="dti-other">Other monthly debt payments</label><input id="dti-other" type="number" inputmode="decimal" min="0" step="any" value="70" /><p class="hint">Personal loans, child support, alimony and any other recurring debt payment.</p><span class="err">Enter 0 or more.</span></div>
+              <button class="btn" type="submit">Calculate my DTI</button>
+            </form>
+            <div class="calc-results" id="dtiResults" aria-live="polite"><p style="color:var(--muted)">Your results will appear here.</p></div>
+          </div>
+          <article class="body" style="margin-top:30px">
             <h2>How this calculator works</h2>
             <p>A debt-to-income ratio compares the debt payments you owe each month with the income you earn each month, shown as a percent. The Consumer Financial Protection Bureau (CFPB) defines DTI as all your monthly debt payments divided by your gross monthly income — the amount you earn before taxes and other deductions are taken out. Lenders use it as one way to measure your ability to manage monthly payments and repay money you plan to borrow. This calculator works out the two versions lenders look at. <strong>Front-end DTI</strong> counts only your housing payment: housing ÷ gross monthly income. <strong>Back-end DTI</strong> counts housing plus every other recurring monthly debt: total monthly debt ÷ gross monthly income. Both use gross income, not take-home pay — using take-home pay would make the ratios look larger than the ones a lender calculates.</p>
             <p><strong>What counts</strong> is a contractual debt payment: your housing payment (mortgage or rent, including taxes, insurance and HOA where they apply), the minimum payments on credit cards (the minimums, not the balances), auto loans, student loans, personal loans, child support and alimony. <strong>What does not count</strong> is ordinary spending that is not a debt payment: utilities, groceries, subscriptions, savings and other day-to-day costs are left out, however large they are, because they are not payments you owe under a credit agreement or court order.</p>
@@ -327,10 +333,8 @@
         <p class="foot-note">Dr.Budget provides general educational information only — not financial, investment, tax, legal or credit advice. Calculator results are estimates based on the assumptions shown on each page and are not guaranteed outcomes. Country-specific rules are labeled; always confirm current rules with official sources (US: CFPB &amp; FTC · UK: MoneyHelper &amp; FCA · Canada: FCAC · Australia: Moneysmart &amp; ASIC). © 2026 Dr.Budget.</p>
       </div>
     </footer>
-<script>
-(function(){var b=document.getElementById("menuBtn"),n=document.getElementById("mainNav");if(b&&n){b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});}})();
-</script>
 
+    <script src="../../assets/app.js" defer></script>
   <div id="sc-consent" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#1f2937;color:#f9fafb;padding:14px 18px;font-size:14px;line-height:1.5;box-shadow:0 -2px 12px rgba(0,0,0,.25);font-family:system-ui,-apple-system,sans-serif;">
   <span>We use cookies for anonymous analytics (Google Analytics) to see which pages are popular. No personal data is collected. <a href="/steadycents/privacy/" style="color:#93c5fd;text-decoration:underline;">Privacy policy</a></span>
   <span style="display:inline-block;margin-left:12px;white-space:nowrap;margin-top:8px;">

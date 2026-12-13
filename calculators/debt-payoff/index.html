@@ -241,14 +241,18 @@
           <p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a> › Debt Payoff</p>
           <div class="page-head"><h1>Debt Payoff Calculator</h1><p class="lede">Enter a balance, its APR and your monthly payment to see your estimated debt-free date and estimated total interest — then test what a modest extra amount does.</p></div>
           
-<div class="card" style="margin:18px 0">
-  <h2 style="margin-top:0">Use the interactive calculator</h2>
-  <p>This page explains how the Debt Payoff Calculator works, with a worked example. To run
-  your own numbers, use the interactive version — it calculates instantly and
-  privately in your browser, and nothing you enter is sent anywhere.</p>
-  <p><a class="btn" href="../../#/calculators/debt-payoff">Open the Debt Payoff Calculator &rarr;</a></p>
-</div>
-<article class="body" style="margin-top:30px">
+<div class="calc-layout">
+            <form class="calc-form" id="dpForm" novalidate>
+              <div class="field"><label for="cur-dp">Currency</label><select id="cur-dp" class="currency-sel"><option value="USD">USD — US Dollar ($)</option><option value="GBP">GBP — British Pound (£)</option><option value="CAD">CAD — Canadian Dollar ($)</option><option value="AUD">AUD — Australian Dollar ($)</option></select></div>
+              <div class="field"><label for="dp-balance">Current balance</label><input id="dp-balance" type="number" inputmode="decimal" min="0" step="any" value="4500" /><span class="err">Enter a balance above 0.</span></div>
+              <div class="field"><label for="dp-apr">APR (%)</label><input id="dp-apr" type="number" inputmode="decimal" min="0" max="60" step="any" value="22.99" /><span class="err">Enter an APR between 0 and 60.</span></div>
+              <div class="field"><label for="dp-payment">Monthly payment</label><input id="dp-payment" type="number" inputmode="decimal" min="0" step="any" value="150" /><span class="err">Enter a payment above 0.</span></div>
+              <div class="field"><label for="dp-extra">Extra monthly payment (optional)</label><input id="dp-extra" type="number" inputmode="decimal" min="0" step="any" value="50" /><span class="err">Enter 0 or more.</span></div>
+              <button class="btn" type="submit">Find my payoff date</button>
+            </form>
+            <div class="calc-results" id="dpResults" aria-live="polite"><p style="color:var(--muted)">Your results will appear here.</p></div>
+          </div>
+          <article class="body" style="margin-top:30px">
             <h2>Why the payment size matters so much</h2>
             <p>Each month, interest is charged on what you still owe. A payment only slightly above the monthly interest shrinks the balance painfully slowly — and if a payment is below the month's interest, the balance grows even while you pay. This calculator applies your payment month by month so you can see the true timeline. Background: <a href="../../guides/how-credit-card-interest-works/">How Credit Card Interest Actually Works</a>. The same extra-payment logic drives biweekly loan and mortgage schedules — see <a href="../../guides/biweekly-vs-monthly-payments/">Biweekly vs. Monthly Payments: What Actually Saves Money</a> for what one extra payment a year does to a mortgage. You can also attack the APR itself: <a href="../../guides/negotiate-bills/">How to Negotiate Bills Without the Dread</a> explains how to ask your card company for a lower rate yourself — and why any company that charges upfront to do it for you is showing a scam sign. If the debt is a single credit card and you want to see what paying only the minimum would cost alongside your fixed payment, the <a href="../../calculators/credit-card-payoff/">Credit Card Payoff Calculator</a> shows both side by side. If you want to see how this payment sits alongside all your other monthly debts as a share of your income, the <a href="../../calculators/debt-to-income/">Debt-to-Income Ratio Calculator</a> adds them up into front-end and back-end ratios.</p>
             <div class="assump"><p><strong>Assumptions &amp; limits:</strong> fixed APR, same payment every month, no new charges, fees or penalty rates, payments at month end. Real cards calculate interest on average daily balances, so treat results as close estimates. Minimum payments on real cards usually shrink as the balance falls, which stretches payoff far longer than a fixed payment.</p></div>
@@ -309,10 +313,8 @@
         <p class="foot-note">Dr.Budget provides general educational information only — not financial, investment, tax, legal or credit advice. Calculator results are estimates based on the assumptions shown on each page and are not guaranteed outcomes. Country-specific rules are labeled; always confirm current rules with official sources (US: CFPB &amp; FTC · UK: MoneyHelper &amp; FCA · Canada: FCAC · Australia: Moneysmart &amp; ASIC). © 2026 Dr.Budget.</p>
       </div>
     </footer>
-<script>
-(function(){var b=document.getElementById("menuBtn"),n=document.getElementById("mainNav");if(b&&n){b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});}})();
-</script>
 
+    <script src="../../assets/app.js" defer></script>
   <div id="sc-consent" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#1f2937;color:#f9fafb;padding:14px 18px;font-size:14px;line-height:1.5;box-shadow:0 -2px 12px rgba(0,0,0,.25);font-family:system-ui,-apple-system,sans-serif;">
   <span>We use cookies for anonymous analytics (Google Analytics) to see which pages are popular. No personal data is collected. <a href="/steadycents/privacy/" style="color:#93c5fd;text-decoration:underline;">Privacy policy</a></span>
   <span style="display:inline-block;margin-left:12px;white-space:nowrap;margin-top:8px;">

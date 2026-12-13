@@ -241,14 +241,17 @@
           <p class="crumbs"><a href="../../">Home</a> › <a href="../../calculators/">Calculators</a> › Inflation</p>
           <div class="page-head"><h1>Inflation Calculator</h1><p class="lede">Inflation quietly reprices everything. See what a sum of money today would need to grow to in order to buy the same things later — and what the same cash, left idle, would actually buy.</p></div>
           
-<div class="card" style="margin:18px 0">
-  <h2 style="margin-top:0">Use the interactive calculator</h2>
-  <p>This page explains how the Inflation Calculator works, with a worked example. To run
-  your own numbers, use the interactive version — it calculates instantly and
-  privately in your browser, and nothing you enter is sent anywhere.</p>
-  <p><a class="btn" href="../../#/calculators/inflation">Open the Inflation Calculator &rarr;</a></p>
-</div>
-<article class="body" style="margin-top:30px">
+<div class="calc-layout">
+            <form class="calc-form" id="infForm" novalidate>
+              <div class="field"><label for="cur-inf">Currency</label><select id="cur-inf" class="currency-sel"><option value="USD">USD — US Dollar ($)</option><option value="GBP">GBP — British Pound (£)</option><option value="CAD">CAD — Canadian Dollar ($)</option><option value="AUD">AUD — Australian Dollar ($)</option></select></div>
+              <div class="field"><label for="inf-amount">Amount today</label><input id="inf-amount" type="number" inputmode="decimal" min="0" step="any" value="10000" /><span class="err">Enter an amount above 0.</span></div>
+              <div class="field"><label for="inf-rate">Assumed average inflation rate (% per year)</label><input id="inf-rate" type="number" inputmode="decimal" min="0" max="20" step="any" value="3" /><p class="hint">Long-run averages in the US, UK, Canada and Australia have often sat near 2–3%, but individual years vary widely — try several rates.</p><span class="err">Enter a rate between 0 and 20.</span></div>
+              <div class="field"><label for="inf-years">Years ahead</label><input id="inf-years" type="number" inputmode="numeric" min="1" max="60" step="1" value="20" /><span class="err">Enter 1–60 years.</span></div>
+              <button class="btn" type="submit">Calculate</button>
+            </form>
+            <div class="calc-results" id="infResults" aria-live="polite"><p style="color:var(--muted)">Your results will appear here.</p></div>
+          </div>
+          <article class="body" style="margin-top:30px">
             <h2>How to read these results</h2>
             <p>"Future equivalent" is the amount you'd need in that future year to match today's purchasing power. "What idle cash buys" is the reverse: if the money sits still while prices rise at the assumed rate, this is its value in today's terms. Neither is a forecast — inflation is not constant, and your personal inflation (your rent, your groceries) differs from national averages.</p>
             <div class="assump"><p><strong>Assumptions &amp; limits:</strong> one constant inflation rate for the whole period, compounded annually. Use this to understand the direction and scale of inflation's effect, not to predict prices.</p></div>
@@ -309,10 +312,8 @@
         <p class="foot-note">Dr.Budget provides general educational information only — not financial, investment, tax, legal or credit advice. Calculator results are estimates based on the assumptions shown on each page and are not guaranteed outcomes. Country-specific rules are labeled; always confirm current rules with official sources (US: CFPB &amp; FTC · UK: MoneyHelper &amp; FCA · Canada: FCAC · Australia: Moneysmart &amp; ASIC). © 2026 Dr.Budget.</p>
       </div>
     </footer>
-<script>
-(function(){var b=document.getElementById("menuBtn"),n=document.getElementById("mainNav");if(b&&n){b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});}})();
-</script>
 
+    <script src="../../assets/app.js" defer></script>
   <div id="sc-consent" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#1f2937;color:#f9fafb;padding:14px 18px;font-size:14px;line-height:1.5;box-shadow:0 -2px 12px rgba(0,0,0,.25);font-family:system-ui,-apple-system,sans-serif;">
   <span>We use cookies for anonymous analytics (Google Analytics) to see which pages are popular. No personal data is collected. <a href="/steadycents/privacy/" style="color:#93c5fd;text-decoration:underline;">Privacy policy</a></span>
   <span style="display:inline-block;margin-left:12px;white-space:nowrap;margin-top:8px;">
